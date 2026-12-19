@@ -1,5 +1,5 @@
 #!name=CN AdBlock Starter v2
-#!desc=轻量级国内应用去广告模块 v2：保留 v1 全部规则、白名单与精确 MITM 重写，并新增 26 条来自真实 Shadowrocket 调试日志（PacketTunnel-20261220011948.log）验证的广告与遥测拦截规则。
+#!desc=轻量级国内应用去广告模块 v2：保留 v1 全部规则、白名单与精确 MITM 重写，新增 26 条日志验证（PacketTunnel-20261220011948.log）拦截规则，并合入贴吧去广告（app2smile/rules）。
 #!system=ios
 
 # ==============================================================================
@@ -12,7 +12,7 @@
 #    - Cats-Team/AdRules (每日合并更新，含 HTTPDNS/PCDN，体量较大):
 #      DOMAIN-SET,https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules_domainset.txt,REJECT
 #    注：blackmatrix7/ios_rule_script 已于 2026-11-28 归档为只读，不再推荐作为主源。
-# 3. 启用 [URL Rewrite] 前需在「配置 -> HTTPS 解密」安装并信任 CA 证书。
+# 3. 启用 [URL Rewrite] / [Script] 前需在「配置 -> HTTPS 解密」安装并信任 CA 证书。
 #    本模块仅对 [MITM] 中列出的精确域名解密，严禁改为 hostname = * 。
 # 4. 本模块刻意避开 Google/FCM/AI 接口（ogads-pa / waa-pa / geller-pa /
 #    signaler-pa / play.googleapis.com）、银行、微信、支付宝及 Apple 核心服务。
@@ -107,6 +107,9 @@ DOMAIN,apmplus.volces.com,REJECT
 DOMAIN,collect.hupu.com,REJECT
 DOMAIN,hermes.hupu.com,REJECT
 
+# --- 11. 合入：贴吧去广告规则集 (来源: app2smile/rules) ---
+RULE-SET,https://raw.githubusercontent.com/app2smile/rules/master/rule/tieba-ad.list,REJECT-DROP
+
 [URL Rewrite]
 # 仅针对已验证的同域混杂广告/开屏/追踪接口，返回空 JSON 或空 200 避免 App 报错
 # 1) 美团首页开屏广告接口
@@ -116,12 +119,20 @@ DOMAIN,hermes.hupu.com,REJECT
 ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
 ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
 
+[Script]
+# 合入：贴吧去广告 (>=iOS15，来源: https://github.com/app2smile/rules)
+# 注：下方为外部远程脚本；如需隐藏推荐页视频贴，将 per_filter_video_thread=0 改为 1
+# 注：tieba-proto.js 使用 binary-body-mode=1（Protobuf 二进制响应体解析），仅支持新版 Shadowrocket
+贴吧json = type=http-response,pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js,script-update-interval=0
+贴吧proto = type=http-response,pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd,requires-body=1,binary-body-mode=1,max-size=-1,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js,argument=per_filter_video_thread=0
+
 [MITM]
-# 仅包含上方 [URL Rewrite] 实际引用的域名（使用 %APPEND% 避免覆盖其他模块）
+# 仅包含上方 [URL Rewrite] 与 [Script] 实际引用的域名（使用 %APPEND% 避免覆盖其他模块）
 # 严禁添加 * 通配符，也不要加入银行/支付/微信/支付宝/Apple 核心域名。
+# 说明：tieba 脚本正则同时兼容 c.tieba.baidu.com，按原模块保留 tiebac.baidu.com；如后续仍见 c.tieba 广告可按需追加。
 # 新增 App 抓包分析步骤：
 #   1. 先在「数据 -> 请求 / 日志」定位目标开屏请求的精确域名（如 api.example.com）；
 #   2. 仅将该域名追加到下方 hostname 末尾（英文逗号分隔），再重启目标 App 抓取路径；
 #   3. 写出 [URL Rewrite] 规则并冷启动验证稳定后，保留该域名；若确认是纯广告域名，
 #      直接移至 [Rule] 做 REJECT/REJECT-DROP 并从此处移除该域名以省电和保护隐私。
-hostname = %APPEND% mall.meituan.com, www.youtube.com, s.youtube.com
+hostname = %APPEND% mall.meituan.com, www.youtube.com, s.youtube.com, tiebac.baidu.com
