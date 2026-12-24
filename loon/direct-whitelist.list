@@ -1,0 +1,14 @@
+DOMAIN,grpc.biliapi.net
+DOMAIN,httpdns.bilivideo.com
+DOMAIN,acs.m.taobao.com
+DOMAIN,abvolcapi.douyucdn.cn
+DOMAIN,sdkapi.douyucdn.cn
+IP-CIDR,119.29.29.29/32,no-resolve
+IP-CIDR,203.107.1.97/32,no-resolve
+DOMAIN-SUFFIX,shenzhentong.com
+DOMAIN-SUFFIX,wxgateway.com
+DOMAIN-SUFFIX,alibaba-inc.com
+DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-SUFFIX,hoorahgo.com
+DOMAIN-SUFFIX,cn
+GEOIP,CN,no-resolve
