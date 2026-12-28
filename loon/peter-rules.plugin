@@ -25,6 +25,9 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN-SUFFIX,m.taobao.com),(DOMAIN-SU
 DOMAIN,bdlog.tanx.com,REJECT
 DOMAIN,sentry.qt.qq.com,REJECT
 DOMAIN,receiver.tdm.qq.com,REJECT
+DOMAIN,info.tuisong.baidu.com,REJECT
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,nsclick.baidu.com,REJECT
 # === AWAvenue pure ads ===
 IP-CIDR,111.20.26.186/32,REJECT,no-resolve,pre-matching
 IP-CIDR,112.84.130.73/32,REJECT,no-resolve,pre-matching
