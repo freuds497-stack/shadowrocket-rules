@@ -28,6 +28,8 @@ DOMAIN,receiver.tdm.qq.com,REJECT
 DOMAIN,info.tuisong.baidu.com,REJECT
 DOMAIN,afd.baidu.com,REJECT
 DOMAIN,nsclick.baidu.com,REJECT
+# === Taobao splash (aoomee, merged 2027-01-01) ===
+AND,((USER-AGENT,"%E6%B7%98%E5%AE%9D*"),(URL-REGEX,"^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch")),REJECT
 # === AWAvenue pure ads ===
 IP-CIDR,111.20.26.186/32,REJECT,no-resolve,pre-matching
 IP-CIDR,112.84.130.73/32,REJECT,no-resolve,pre-matching
@@ -2009,6 +2011,12 @@ DOMAIN-SUFFIX,picjs.xyz,Available
 # === cn direct fallback ===
 DOMAIN-SUFFIX,cn,DIRECT
 
+[Rewrite]
+^https:\/\/heic\.alicdn\.com\/imgextra\/i\d\/[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.png_\d+x\d*q\d+\.jpg_\.heic$ reject-dict
+^https:\/\/heic\.alicdn\.com\/imgextra\/i\d\/[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.jpg_\d+x\d*q\d+\.jpg_\.heic$ reject-dict
+^https:\/\/heic\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(octopus|tps-1125-1602|tps-1080-1920|tps-1125-1950)\.(jp|pn)g_(1\d{3}|9\d{2})x(1\d{3}|9\d{2})q[59]0 reject-dict
+^https?:\/\/gw\.alicdn\.com\/imgextra\/i\d+\/[^\/]+_!!\d+-\d+-tps-(720-1280|1080-1920|1125-1602|1242-2208)\.(jpg|png|jpeg)_[^\/]+\.webp reject-dict
+
 [Script]
 http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js, requires-body=true, timeout=10, tag=贴吧json
 http-response ^https:\/\/app\.bilibili\.com\/x\/(v2\/(splash\/(list|show)|feed\/index\?)|resource\/show\/tab\/v2) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js, requires-body=true, timeout=10, tag=bili-json
@@ -2023,4 +2031,4 @@ http-response ^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry scrip
 http-response ^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture script-path=https://raw.githubusercontent.com/IU19930516YPF/Loon-AdBlock/main/script/Meituan.loon.js?v=1,requires-body=true,tag=美团开屏广告
 
 [MITM]
-hostname = tiebac.baidu.com, c.tieba.baidu.com, app.bilibili.com, apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com
+hostname = tiebac.baidu.com, c.tieba.baidu.com, app.bilibili.com, apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, heic.alicdn.com, gw.alicdn.com
