@@ -749,8 +749,6 @@ DOMAIN,abtest.volceapplog.com,REJECT
 DOMAIN,toblog.volceapplog.com,REJECT
 DOMAIN,toblog.ctobsnssdk.com,REJECT
 DOMAIN,apmplus.volces.com,REJECT
-DOMAIN,collect.hupu.com,REJECT
-DOMAIN,hermes.hupu.com,REJECT
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
 DOMAIN,httpdns.baidu.com,REJECT
 DOMAIN,httpsdns.baidu.com,REJECT
@@ -777,11 +775,6 @@ DOMAIN,httpdns.yunxindns.com,REJECT
 DOMAIN,httpdns.kg.qq.com,REJECT
 DOMAIN,kuaishou.httpdns.pro,REJECT
 DOMAIN,hd.xiaojukeji.com,REJECT
-DOMAIN-SUFFIX,adx.hupu.com,REJECT
-DOMAIN-SUFFIX,adx-api.hupu.com,REJECT
-DOMAIN-SUFFIX,goblin.hupu.com,REJECT
-DOMAIN-SUFFIX,orz.hupu.com,REJECT
-DOMAIN-SUFFIX,cc.dace.hupu.com,REJECT
 DOMAIN-SUFFIX,apoll.m.taobao.com,REJECT
 DOMAIN-SUFFIX,h-adashx.ut.taobao.com,REJECT
 DOMAIN-SUFFIX,w.m.taobao.com,REJECT
